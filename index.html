@@ -1,0 +1,2461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PT Jasa Latif Safruddin — Teknologi untuk Semua</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #172b35;
+      --muted: #5a6f78;
+      --teal: #087e78;
+      --teal-dark: #06635e;
+      --mint: #c9eee2;
+      --mint-soft: #e2f2eb;
+      --cream: #f4efe6;
+      --blue-soft: #e1eef6;
+      --paper: #f7f8f4;
+      --line: #e2e9e5;
+      --navy: #122c36;
+      --white: #ffffff;
+      --danger: #c93b3b;
+      --danger-bg: #fdeaea;
+      --success: #0d6e4e;
+      --success-bg: #e3f7ef;
+      --nav-bg: rgba(251, 252, 249, 0.92);
+      --hero-bg: radial-gradient(circle at 80% 45%, #e2f2e9 0%, transparent 45%), #f7f8f4;
+      --input-bg: #fcfdfb;
+      --input-border: #cfd9d4;
+    }
+
+    /* Tema Mode Gelap (Dark Mode) */
+    [data-theme="dark"] {
+      --ink: #eef4f7;
+      --muted: #9eb2bc;
+      --teal: #14b8a6;
+      --teal-dark: #0d9488;
+      --mint: #99f6e4;
+      --mint-soft: rgba(20, 184, 166, 0.16);
+      --cream: #1e293b;
+      --blue-soft: #172554;
+      --paper: #0b131e;
+      --line: #1e2d3d;
+      --navy: #070d14;
+      --white: #111c2b;
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.15);
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --nav-bg: rgba(11, 19, 30, 0.92);
+      --hero-bg: radial-gradient(circle at 80% 45%, rgba(20, 184, 166, 0.15) 0%, transparent 45%), #0b131e;
+      --input-bg: #0f1926;
+      --input-border: #2a3c4f;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { font-family: 'Manrope', sans-serif; letter-spacing: -0.04em; margin: 0; }
+
+    /* Navigation */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font: 800 13px 'Manrope', sans-serif;
+      letter-spacing: 0.04em;
+    }
+    .brand small {
+      display: block;
+      color: #71838a;
+      font: 600 9px 'DM Sans', sans-serif;
+      letter-spacing: 0.14em;
+      margin-top: 3px;
+    }
+    .brandmark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0a3c8c 0%, #1565d8 100%);
+      color: white;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(10, 60, 140, 0.22);
+      border: 1.5px solid #f5b921;
+      overflow: hidden;
+    }
+    .brandmark svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+    .nav nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav nav a:hover { color: var(--teal); }
+    .navcta {
+      background: var(--mint-soft);
+      padding: 10px 14px;
+      border-radius: 6px;
+      color: var(--teal) !important;
+      transition: background 0.2s;
+    }
+    .navcta:hover { opacity: 0.9; }
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lang-switcher {
+      display: inline-flex;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: 700 11px 'DM Sans', sans-serif;
+      padding: 5px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--teal);
+      color: #ffffff;
+    }
+    .theme-toggle, .admin-toggle {
+      border: 1px solid var(--line);
+      background: var(--white);
+      padding: 8px 11px;
+      border-radius: 6px;
+      font: 600 12px 'DM Sans', sans-serif;
+      cursor: pointer;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .theme-toggle:hover, .admin-toggle:hover { border-color: var(--teal); color: var(--teal); }
+
+    /* Hero Section */
+    .hero {
+      min-height: 600px;
+      padding: 72px 7% 80px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 5%;
+      background: var(--hero-bg);
+      overflow: hidden;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--teal);
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(38px, 4.8vw, 64px);
+      line-height: 1.08;
+      margin: 18px 0 20px;
+      font-weight: 800;
+    }
+    h1 em { font-style: normal; color: var(--teal); }
+    .hero-copy > p {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 32px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--teal);
+      color: white;
+      padding: 14px 22px;
+      font: 700 13px 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .btn:hover { background: var(--teal-dark); transform: translateY(-1px); }
+    .textlink { font-size: 13px; font-weight: 700; color: var(--ink); }
+    .textlink:hover { color: var(--teal); }
+    .hero-note {
+      margin-top: 44px;
+      padding-left: 16px;
+      border-left: 3px solid var(--teal);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .hero-note b { color: var(--ink); }
+
+    /* Hero Graphic */
+    .hero-art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 400px;
+    }
+    .orbit {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed rgba(8, 126, 120, 0.25);
+      pointer-events: none;
+    }
+    .o1 { width: 360px; height: 360px; }
+    .o2 { width: 460px; height: 460px; opacity: 0.6; }
+    .art-card {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      background: linear-gradient(160deg, #0b2956 0%, #122c36 100%);
+      color: white;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 50px rgba(11, 41, 86, 0.22);
+      border: 1px solid rgba(245, 185, 33, 0.35);
+    }
+    .emblem-showcase {
+      background: radial-gradient(circle at 50% 45%, #ffffff 0%, #eef5ff 100%);
+      border-radius: 14px;
+      padding: 16px 14px 14px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: inset 0 0 0 1px rgba(10, 60, 140, 0.1);
+    }
+    .emblem-showcase svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      margin: 0 auto 6px;
+      display: block;
+    }
+    .emblem-pillars {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding-top: 8px;
+      border-top: 1px solid #d9e4f5;
+      font-size: 7.5px;
+      font-weight: 700;
+      color: #0b2956;
+      line-height: 1.2;
+    }
+    .emblem-pillars span {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .emblem-pillars i {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-style: normal;
+      font-size: 8px;
+    }
+    .screen-top { display: flex; gap: 6px; margin-bottom: 14px; }
+    .screen-top i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.25); display: block; }
+    .screen-label { font-size: 10px; letter-spacing: 0.16em; color: var(--mint); font-weight: 700; margin-bottom: 12px; }
+    .screen-title { font: 800 32px/1.15 'Manrope', sans-serif; margin-bottom: 24px; }
+    .screen-title span { color: var(--mint); }
+    .screen-bars { display: flex; flex-direction: column; gap: 8px; }
+    .screen-bars b { height: 6px; border-radius: 4px; background: rgba(255,255,255,0.15); display: block; }
+    .screen-bars b:nth-child(1) { width: 85%; background: var(--teal); }
+    .screen-bars b:nth-child(2) { width: 65%; }
+    .screen-bars b:nth-child(3) { width: 45%; }
+    .float {
+      position: absolute;
+      background: var(--white);
+      color: var(--ink);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .f1 { top: -18px; right: -20px; color: var(--teal); }
+    .f2 { bottom: 48px; left: -32px; }
+    .f3 { bottom: -16px; right: 16px; }
+
+    /* Ticker */
+    .ticker {
+      background: var(--navy);
+      color: var(--mint);
+      padding: 16px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+
+    /* Sections */
+    .section { padding: 88px 7%; }
+    .about {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 6%;
+      border-bottom: 1px solid var(--line);
+    }
+    .about h2, .section-head h2, .register-intro h2, .join h2 {
+      font-size: clamp(28px, 3.4vw, 42px);
+      line-height: 1.15;
+      margin-top: 12px;
+      font-weight: 800;
+    }
+    .about-copy p { font-size: 16px; color: var(--muted); margin-top: 0; }
+    .values {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+    .values b { display: block; font: 800 22px 'Manrope', sans-serif; color: var(--teal); }
+    .values span { font-size: 13px; font-weight: 600; color: var(--ink); }
+
+    /* Founder Profile Section */
+    .founder-section {
+      background: linear-gradient(155deg, #09224a 0%, #0d3573 55%, #08234a 100%);
+      color: var(--white);
+      padding: 84px 7%;
+      position: relative;
+      overflow: hidden;
+    }
+    .founder-section::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .founder-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 44px;
+      align-items: start;
+      position: relative;
+      z-index: 2;
+    }
+    .founder-tagline {
+      font: 800 28px/1.15 'Manrope', sans-serif;
+      color: #fde047;
+      margin-bottom: 18px;
+      display: inline-block;
+    }
+    .founder-photo-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(250, 204, 21, 0.45);
+      border-radius: 20px;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .founder-photo-box {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #1e4b8f 0%, #0a1f44 100%);
+      margin-bottom: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .founder-photo-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+    .founder-about-box h4, .founder-card-block h4 {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #facc15;
+      color: #09224a;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font: 800 12.5px 'Manrope', sans-serif;
+      margin: 0 0 12px;
+    }
+    .founder-about-box p {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #e2ecf9;
+      margin: 0 0 12px;
+    }
+    .founder-quote {
+      background: #facc15;
+      color: #09224a;
+      padding: 16px 20px;
+      border-radius: 14px;
+      font: 700 13.5px/1.55 'DM Sans', sans-serif;
+      font-style: italic;
+      text-align: center;
+      margin-top: 16px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+    }
+    .founder-quote span {
+      display: block;
+      font-style: normal;
+      font-weight: 800;
+      margin-top: 6px;
+      font-size: 12.5px;
+    }
+    .founder-header h2 {
+      font-size: clamp(32px, 4vw, 46px);
+      color: #fde047;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+      margin-bottom: 6px;
+    }
+    .founder-subtitle {
+      font-size: 15px;
+      font-weight: 600;
+      color: #bae6fd;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid rgba(250, 204, 21, 0.35);
+    }
+    .founder-card-block {
+      background: rgba(7, 25, 56, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .bio-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .bio-table td {
+      padding: 5px 4px;
+      border: 0;
+      vertical-align: top;
+      color: #f1f5f9;
+    }
+    .bio-table td:first-child {
+      width: 155px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    .bio-table a { color: #fde047; text-decoration: underline; }
+    .skill-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 9px;
+      font-size: 13.5px;
+      color: #f1f5f9;
+    }
+    .skill-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .skill-list li i {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #facc15;
+      color: #09224a;
+      font-style: normal;
+      font-weight: 800;
+      font-size: 11px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .ecosystem-bar {
+      margin-top: 22px;
+      background: rgba(5, 19, 44, 0.8);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .ecosystem-items {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .ecosystem-items div {
+      background: rgba(255,255,255,0.06);
+      padding: 10px 8px;
+      border-radius: 10px;
+    }
+    .ecosystem-caption {
+      text-align: center;
+      margin-top: 12px;
+      font: 700 13px 'Manrope', sans-serif;
+      font-style: italic;
+      color: #fde047;
+    }
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 99px;
+      font: 700 12px 'DM Sans', sans-serif;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: transform 0.15s, background 0.2s, border-color 0.2s;
+    }
+    .social-pill:hover {
+      background: #facc15;
+      color: #09224a;
+      border-color: #facc15;
+      transform: translateY(-2px);
+    }
+    .social-pill svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Partners & Collaboration Section */
+    .partners-section {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 18px;
+    }
+    .partner-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .partner-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--teal);
+      box-shadow: 0 12px 28px rgba(8, 126, 120, 0.08);
+    }
+    .partner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .partner-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--mint-soft);
+      color: var(--teal);
+    }
+    .partner-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+    .partner-card h3 {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .partner-card p {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .partner-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal);
+      word-break: break-all;
+    }
+    .partner-link span:last-child {
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+
+    /* Programs */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 44px;
+    }
+    .section-head p { max-width: 420px; color: var(--muted); margin: 0; font-size: 15px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .program-card {
+      padding: 30px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 290px;
+      transition: transform 0.2s;
+    }
+    .program-card:hover { transform: translateY(-4px); }
+    .program-card.dark { background: var(--navy); color: var(--white); }
+    .program-card.dark p { color: #b6c7ce; }
+    .program-card.mint { background: var(--mint-soft); }
+    .program-card.cream { background: var(--cream); }
+    .program-card.blue { background: var(--blue-soft); }
+    .program-card .num { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; opacity: 0.75; }
+    .program-card .symbol { font-size: 28px; margin: 18px 0 12px; color: var(--teal); }
+    .program-card.dark .symbol { color: var(--mint); }
+    .program-card h3 { font-size: 21px; margin-bottom: 10px; }
+    .program-card p { font-size: 14px; color: var(--muted); margin: 0 0 24px; }
+    .program-card a { font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Impact */
+    .impact {
+      background: var(--navy);
+      color: var(--white);
+      padding: 88px 7%;
+    }
+    .eyebrow.light { color: var(--mint); }
+    .impact h2 { font-size: clamp(28px, 3.5vw, 42px); margin-top: 12px; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 28px;
+      margin-top: 48px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .steps b { font: 800 14px 'Manrope', sans-serif; color: var(--mint); display: block; margin-bottom: 10px; }
+    .steps h3 { font-size: 20px; margin-bottom: 8px; }
+    .steps p { font-size: 14px; color: #b4c5cc; margin: 0; }
+
+    /* Join CTA */
+    .join {
+      background: var(--mint-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .join p { color: var(--muted); margin: 8px 0 0; }
+
+    /* Donation / QRIS Section */
+    .donate-section {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 6%;
+      align-items: center;
+    }
+    .donate-copy h2 {
+      font-size: clamp(28px, 3.4vw, 40px);
+      line-height: 1.15;
+      margin-top: 12px;
+      font-weight: 800;
+    }
+    .donate-copy p {
+      color: var(--muted);
+      margin: 16px 0 24px;
+      font-size: 15.5px;
+    }
+    .donate-points {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .donate-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .donate-point span {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--mint-soft);
+      color: var(--teal);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .nmid-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .nmid-box strong { color: var(--ink); letter-spacing: 0.03em; }
+    .copy-nmid {
+      background: var(--mint-soft);
+      color: var(--teal-dark);
+      border: 0;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font: 700 11px 'DM Sans', sans-serif;
+      cursor: pointer;
+    }
+    .copy-nmid:hover { background: var(--mint); }
+
+    /* QRIS Standee Card */
+    .qris-wrapper {
+      display: flex;
+      justify-content: center;
+    }
+    .qris-card {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 24px 24px 20px;
+      box-shadow: 0 20px 48px rgba(18, 44, 54, 0.12);
+      border: 1px solid var(--line);
+      text-align: center;
+      overflow: hidden;
+    }
+    .qris-card::before {
+      content: '';
+      position: absolute;
+      top: 85px;
+      left: -35px;
+      width: 70px;
+      height: 150px;
+      background: #e51c24;
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+      opacity: 0.92;
+    }
+    .qris-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 130px;
+      height: 56px;
+      background: #e51c24;
+      clip-path: polygon(35% 100%, 100% 0, 100% 100%);
+      opacity: 0.92;
+    }
+    .qris-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 2;
+    }
+    .qris-logo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-align: left;
+    }
+    .qris-logo b {
+      font: 800 19px 'Manrope', sans-serif;
+      letter-spacing: -0.04em;
+      color: #111;
+    }
+    .qris-logo span {
+      font-size: 7.5px;
+      line-height: 1.2;
+      color: #444;
+      font-weight: 600;
+    }
+    .gpn-badge {
+      font: 800 11px 'Manrope', sans-serif;
+      color: #1b4f9c;
+      border: 1.5px solid #1b4f9c;
+      padding: 2px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+    .qris-merchant {
+      position: relative;
+      z-index: 2;
+      font: 800 15px 'Manrope', sans-serif;
+      color: #111;
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+    .qris-nmid {
+      position: relative;
+      z-index: 2;
+      font-size: 11px;
+      color: #444;
+      margin-bottom: 4px;
+    }
+    .qris-tid {
+      position: relative;
+      z-index: 2;
+      font-size: 11px;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 12px;
+    }
+    .qris-qr-box {
+      position: relative;
+      z-index: 2;
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #ececec;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+    .qris-qr-box img, .qris-qr-box svg {
+      width: 190px;
+      height: 190px;
+      display: block;
+    }
+    .qris-tagline {
+      position: relative;
+      z-index: 2;
+      font: 800 11px 'Manrope', sans-serif;
+      color: #111;
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+    }
+    .qris-sub {
+      position: relative;
+      z-index: 2;
+      font-size: 9.5px;
+      color: #555;
+      margin-bottom: 12px;
+    }
+    .qris-meta {
+      position: relative;
+      z-index: 2;
+      text-align: left;
+      font-size: 8.5px;
+      color: #666;
+      line-height: 1.4;
+    }
+
+    /* Registration Form */
+    .register {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 6%;
+      align-items: start;
+    }
+    .register-intro p { color: var(--muted); margin: 16px 0 24px; }
+    .privacy {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .form {
+      background: var(--white);
+      padding: 36px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 32px rgba(23, 43, 53, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cfd9d4;
+      border-radius: 8px;
+      font: 400 14px 'DM Sans', sans-serif;
+      color: var(--ink);
+      background: #fcfdfb;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      background: var(--white);
+    }
+    .consent {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 10px;
+      font-weight: 400;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .consent input { width: auto; margin-top: 3px; }
+    .submit { width: 100%; padding: 16px; font-size: 14px; }
+    .muted { font-size: 12px; color: var(--muted); text-align: center; }
+
+    .alert {
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .alert.success { background: var(--success-bg); color: var(--success); border: 1px solid #b5e6d2; }
+    .alert.error { background: var(--danger-bg); color: var(--danger); border: 1px solid #f5c2c2; }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: var(--white);
+      padding: 56px 7% 36px;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-brand p { margin: 4px 0 0; font-size: 13px; color: #9fb3bc; }
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: #8ea3ad;
+    }
+
+    /* Admin Dashboard View */
+    .hidden { display: none !important; }
+    .dash {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      background: #f2f5f3;
+    }
+    .sidebar {
+      background: var(--navy);
+      color: var(--white);
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sidebar .brand { margin-bottom: 24px; }
+    .sidebar .brand small { color: #8ea3ad; }
+    .side-label { font-size: 10px; letter-spacing: 0.15em; color: #7e96a0; margin: 12px 0 6px 10px; font-weight: 700; }
+    .sidebar a, .sidebar button.side-link {
+      display: flex;
+      align-items: center;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #c5d4da;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      text-align: left;
+    }
+    .sidebar a.side-active { background: rgba(255,255,255,0.1); color: var(--white); }
+    .sidebar a:hover, .sidebar button.side-link:hover { background: rgba(255,255,255,0.06); color: var(--white); }
+    .side-bottom { margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
+
+    .dash-main { padding: 36px 4%; }
+    .dash-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .dash-head h1 { font-size: 28px; margin: 6px 0; }
+    .dash-head p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .stats {
+      display: grid;
+    .program-card.dark { background: #122c36; color: #ffffff; }
+    .program-card.dark p { color: #b6c7ce; }
+    .program-card.mint { background: var(--mint-soft); }
+    .program-card.cream { background: var(--cream); }
+    .program-card.blue { background: var(--blue-soft); }
+    [data-theme="dark"] .program-card.mint,
+    [data-theme="dark"] .program-card.cream,
+    [data-theme="dark"] .program-card.blue {
+      border: 1px solid var(--line);
+    }
+    .copy-nmid {
+      background: var(--mint-soft);
+      color: var(--teal);
+      border: 0;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font: 700 11px 'DM Sans', sans-serif;
+      cursor: pointer;
+    }
+    .copy-nmid:hover { opacity: 0.85; }
+
+    /* QRIS Standee Card (Tetap terang agar mudah dipindai kamera HP) */
+    .qris-wrapper {
+      display: flex;
+      justify-content: center;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      font: 400 14px 'DM Sans', sans-serif;
+      color: var(--ink);
+      background: var(--input-bg);
+      transition: border-color 0.2s;
+    }
+    .table-title h2 { font-size: 20px; }
+    .table-title p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+    .export {
+      background: var(--mint-soft);
+    /* Admin Dashboard View */
+    .hidden { display: none !important; }
+    .dash {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      background: var(--paper);
+    }
+    .export:hover { background: var(--mint); }
+
+    .filters {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .filters input { max-width: 280px; }
+    .filters select { max-width: 200px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th {
+      text-align: left;
+      padding: 12px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+    }
+    td { padding: 14px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    td small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .status {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--mint-soft);
+      color: var(--teal-dark);
+    }
+    .status[data-status="Baru"] { background: #fff3cd; color: #856404; }
+    .status[data-status="Ditolak"] { background: var(--danger-bg); color: var(--danger); }
+    .status[data-status="Selesai"] { background: var(--success-bg); color: var(--success); }
+
+    .status-form { display: flex; gap: 8px; align-items: center; }
+    .status-form select { padding: 7px 10px; font-size: 12.5px; min-width: 140px; }
+    .export {
+      background: var(--mint-soft);
+      color: var(--teal);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 0;
+      cursor: pointer;
+    }
+    @media (max-width: 1080px) {
+      .nav nav a:not(.navcta) { display: none; }
+    }
+    @media (max-width: 900px) {
+      .hero, .about, .register, .donate-section, .founder-grid { grid-template-columns: 1fr; }
+      .hero-art { margin-top: 32px; }
+      .dash { grid-template-columns: 1fr; }
+      .sidebar { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+      .side-label, .side-bottom { display: none; }
+    }
+    @media (max-width: 600px) {
+      .form-row, .ecosystem-items { grid-template-columns: 1fr; }
+      .navcta { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TAMPILAN WEBSITE PUBLIK -->
+  <div id="publicView">
+    <header class="nav">
+      <a class="brand" href="#">
+        <span class="brandmark" aria-hidden="true">
+          <!-- Monogram Logo JLS Biru-Emas -->
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="jlsGold" x1="6" y1="52" x2="58" y2="12" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f59e0b"/>
+                <stop offset="50%" stop-color="#fde047"/>
+                <stop offset="100%" stop-color="#d97706"/>
+              </linearGradient>
+              <linearGradient id="jlsBlue" x1="12" y1="14" x2="52" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#1d4ed8"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="28" r="18" fill="url(#jlsBlue)" opacity="0.28"/>
+            <text x="32" y="39" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="23" fill="#ffffff" letter-spacing="-1">JLS</text>
+            <path d="M8 43 C20 53, 44 49, 55 24" stroke="url(#jlsGold)" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M55 15 L56.8 19.2 L61 21 L56.8 22.8 L55 27 L53.2 22.8 L49 21 L53.2 19.2 Z" fill="#fde047"/>
+          </svg>
+        </span>
+        <span>PT JASA LATIF SAFRUDDIN<small data-i18n="brandSub">PERUSAHAAN SOSIAL &amp; DIGITALISASI</small></span>
+      </a>
+      <nav>
+        <a href="#tentang" data-i18n="navAbout">Tentang</a>
+        <a href="#profil" data-i18n="navProfile">Profil Pendiri</a>
+        <a href="#program" data-i18n="navProgram">Program</a>
+        <a href="#partner" data-i18n="navPartner">Partner</a>
+        <a href="#dampak" data-i18n="navImpact">Dampak</a>
+        <a href="#donasi" data-i18n="navDonate">Donasi</a>
+        <a class="navcta" href="#daftar" data-i18n="navRegister">Daftar Program</a>
+        <div class="nav-controls">
+          <div class="lang-switcher" role="group" aria-label="Pilih Bahasa">
+            <button type="button" class="lang-btn active" data-lang="id" onclick="setLanguage('id')">ID</button>
+            <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+            <button type="button" class="lang-btn" data-lang="jv" onclick="setLanguage('jv')">JV</button>
+          </div>
+          <button type="button" class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" title="Ubah Mode Terang / Gelap">🌙</button>
+          <button type="button" class="admin-toggle" onclick="toggleView('admin')">Admin ↗</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow" data-i18n="heroEyebrow">INKLUSI DIGITAL • PEMBERDAYAAN • MASA DEPAN</span>
+          <h1 data-i18n="heroTitle">Teknologi untuk Semua,<br><em>Masa Depan untuk Bersama.</em></h1>
+          <p data-i18n="heroDesc">Kami membuka akses pengetahuan, keterampilan, dan pendampingan digital bagi anak-anak, keluarga kurang mampu, pelaku UMKM, serta masyarakat luas.</p>
+          <div class="actions">
+            <a class="btn" href="#daftar"><span data-i18n="heroCta">Ikut Program</span> <span>↗</span></a>
+            <a class="textlink" href="#tentang" data-i18n="heroLink">Kenali gerakan kami →</a>
+          </div>
+          <div class="hero-note">
+            <b data-i18n="heroNoteBold">Digital bukan hak segelintir orang.</b><br>
+            <span data-i18n="heroNoteSub">Setiap anak dan warga berhak punya kesempatan untuk maju.</span>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <div class="orbit o1"></div>
+          <div class="orbit o2"></div>
+          <div class="art-card">
+            <div class="screen">
+              <div class="screen-top"><i></i><i></i><i></i></div>
+              <div class="emblem-showcase">
+                <!-- Lambang Resmi PT Jasa Latif Safruddin -->
+                <svg viewBox="0 0 320 185" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo PT Jasa Latif Safruddin - Teknologi untuk Semua, Masa Depan untuk Bersama">
+                  <defs>
+                    <linearGradient id="globeGrad" x1="160" y1="10" x2="160" y2="115" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#38bdf8"/>
+                      <stop offset="100%" stop-color="#0a3c8c"/>
+                    </linearGradient>
+                    <linearGradient id="swooshGrad" x1="25" y1="120" x2="295" y2="35" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#d97706"/>
+                      <stop offset="50%" stop-color="#facc15"/>
+                      <stop offset="100%" stop-color="#f59e0b"/>
+                    </linearGradient>
+                    <linearGradient id="jlsLetterBlue" x1="80" y1="45" x2="240" y2="105" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#0284c7"/>
+                      <stop offset="100%" stop-color="#1e3a8a"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Globe Latar -->
+                  <circle cx="160" cy="68" r="56" fill="url(#globeGrad)" opacity="0.16"/>
+                  <ellipse cx="160" cy="68" rx="56" ry="20" stroke="#0284c7" stroke-width="1" stroke-dasharray="3 3" opacity="0.4"/>
+                  <ellipse cx="160" cy="68" rx="24" ry="56" stroke="#0284c7" stroke-width="1" stroke-dasharray="3 3" opacity="0.4"/>
+                  <!-- Piksel & Simbol Digital -->
+                  <rect x="44" y="34" width="9" height="9" rx="2" fill="#2563eb"/>
+                  <rect x="56" y="42" width="9" height="9" rx="2" fill="#facc15"/>
+                  <rect x="44" y="46" width="9" height="9" rx="2" fill="#38bdf8"/>
+                  <path d="M262 56 A14 14 0 0 1 282 56 M266 61 A8 8 0 0 1 278 61" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="272" cy="66" r="2.2" fill="#0284c7"/>
+                  <!-- Monogram 3D JLS -->
+                  <text x="160" y="96" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="64" fill="url(#jlsLetterBlue)" letter-spacing="-3">JLS</text>
+                  <text x="158" y="94" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="64" stroke="#ffffff" stroke-width="1.5" fill="none" letter-spacing="-3">JLS</text>
+                  <!-- Lengkungan Orbit Emas & Bintang -->
+                  <path d="M26 88 C65 128, 235 122, 286 42" stroke="url(#swooshGrad)" stroke-width="9" stroke-linecap="round"/>
+                  <path d="M286 16 L290.5 27.5 L302 32 L290.5 36.5 L286 48 L281.5 36.5 L270 32 L281.5 27.5 Z" fill="#facc15" stroke="#d97706" stroke-width="1"/>
+                  <!-- Tipografi Nama Perusahaan -->
+                  <text x="160" y="127" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="15" fill="#0a2e6e" letter-spacing="0.5">PT JASA LATIF SAFRUDDIN</text>
+                  <!-- Pita Slogan -->
+                  <rect x="34" y="136" width="252" height="36" rx="18" fill="#0a2e6e" stroke="#f59e0b" stroke-width="2.5"/>
+                  <text x="160" y="151" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="700" font-style="italic" font-size="10.5" fill="#ffffff">Teknologi untuk Semua,</text>
+                  <text x="160" y="164" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="700" font-style="italic" font-size="10.5" fill="#fde047">Masa Depan untuk Bersama.</text>
+                </svg>
+
+                <div class="emblem-pillars">
+                  <span><i style="background:#1d4ed8">🎓</i>Pendidikan Digital</span>
+                  <span><i style="background:#0284c7">AI</i>AI untuk Semua</span>
+                  <span><i style="background:#15803d">👥</i>Pemberdayaan</span>
+                  <span><i style="background:#ea580c">🏪</i>UMKM Naik Digital</span>
+                  <span><i style="background:#6d28d9">🤝</i>Kolaborasi</span>
+                </div>
+              </div>
+              <div class="screen-content">
+                <div class="screen-label">MASA DEPAN DIMULAI DI SINI</div>
+                <div class="screen-title" style="font-size:24px;margin-bottom:14px;">Belajar. Berkarya. <span>Berdampak.</span></div>
+                <div class="screen-bars"><b></b><b></b><b></b></div>
+              </div>
+            </div>
+            <div class="float f1">✦ <span>AI &amp; Teknologi</span></div>
+            <div class="float f2">◎ <span>Akses untuk semua</span></div>
+            <div class="float f3">↗ <span>Kesempatan baru</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ticker">
+        <span>AKSES DIGITAL YANG SETARA</span><span>✳</span>
+        <span>ANAK CERDAS DIGITAL</span><span>✳</span>
+        <span>UMKM NAIK KELAS</span><span>✳</span>
+        <span>WARGA BERDAYA</span>
+      </section>
+
+      <section id="tentang" class="section about">
+        <div>
+          <span class="eyebrow" data-i18n="aboutEyebrow">TENTANG KAMI</span>
+          <h2 data-i18n="aboutTitle">Menghubungkan masyarakat dengan peluang di era digital.</h2>
+        </div>
+        <div class="about-copy">
+          <p data-i18n="aboutP1">PT Jasa Latif Safruddin hadir dengan pendekatan perusahaan sosial: mengembangkan layanan digital sekaligus memperluas manfaat teknologi untuk masyarakat yang membutuhkan.</p>
+          <p data-i18n="aboutP2">Kami percaya keterbatasan ekonomi tidak boleh menjadi penghalang seseorang untuk belajar, tumbuh, dan berpartisipasi dalam dunia digital.</p>
+          <div class="values">
+            <div><b>01</b><span data-i18n="val1">Inklusif</span></div>
+            <div><b>02</b><span data-i18n="val2">Kolaboratif</span></div>
+            <div><b>03</b><span data-i18n="val3">Berdampak</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION PROFIL PENDIRI (HALAMAN UTAMA) -->
+      <section id="profil" class="founder-section">
+        <div class="founder-grid">
+          <div>
+            <span class="eyebrow light" data-i18n="founderEyebrow">PROFIL PENDIRI &amp; PENGGERAK</span>
+            <div class="founder-tagline" data-i18n="founderTagline">Berkarya untuk Sesama</div>
+
+            <div class="founder-photo-card">
+              <div class="founder-photo-box">
+                <!-- Ganti src dengan file foto asli Anda (misal: assets/latif-safruddin.png) saat deploy -->
+                <img src="https://placehold.co/600x480/0d3573/fde047?text=Latif+Safruddin+%E2%80%94+Asli+Wong+Kelet" alt="Profil Profesional Latif Safruddin">
+              </div>
+
+              <div class="founder-about-box">
+                <h4 data-i18n="founderAboutTitle">✒ Tentang Saya</h4>
+                <p data-i18n="founderAboutP1"><strong>Latif Safruddin</strong> adalah seorang penggerak sosial, pemerhati desa, pengusaha, dan pengembang digital yang peduli terhadap pemberdayaan masyarakat serta pemanfaatan teknologi untuk kemajuan bersama.</p>
+                <p data-i18n="founderAboutP2">Melalui <strong>PT Web Digital Marketing</strong> dan <strong>PT Jasa Latif Safruddin</strong>, saya mengembangkan solusi digital: website, aplikasi, konsultasi AI, digital marketing, dan inovasi untuk UMKM, lembaga, organisasi, dan masyarakat.</p>
+              </div>
+
+              <div class="founder-quote">
+                <span data-i18n="founderQuoteText" style="font-style:italic;font-weight:700;">“Sebaik-baiknya manusia adalah mereka yang mampu memberikan manfaat bagi sesama. Berkarya tidak harus menunggu kaya, bergerak tidak harus menunggu sempurna.”</span>
+                <span>— Latif Safruddin —</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="founder-header">
+              <h2>Latif Safruddin</h2>
+              <div class="founder-subtitle" data-i18n="founderRole">Penggerak Sosial | Pemerhati Desa | Konsultan AI | Pengembang Digital</div>
+            </div>
+
+            <div class="founder-card-block">
+              <h4 data-i18n="bioTitle">👤 Biodata Singkat</h4>
+              <table class="bio-table">
+                <tr><td data-i18n="bioName">Nama Lengkap</td><td>: <strong>Latif Safruddin</strong></td></tr>
+                <tr><td data-i18n="bioBirthPlace">Tempat Lahir</td><td>: Jepara</td></tr>
+                <tr><td data-i18n="bioBirthDate">Tanggal Lahir</td><td>: 24 Desember 1978</td></tr>
+                <tr><td data-i18n="bioNation">Kewarganegaraan</td><td>: Indonesia</td></tr>
+                <tr><td data-i18n="bioJob">Profesi</td><td>: Pengusaha, Konsultan AI, Pengembang Web</td></tr>
+                <tr><td data-i18n="bioPosition">Jabatan</td><td>: Founder PT Web Digital Marketing &amp; PT Jasa Latif Safruddin</td></tr>
+                <tr><td data-i18n="bioOrg">Organisasi</td><td>: Sekretaris BPD Desa Sumberejo</td></tr>
+                <tr><td data-i18n="bioField">Bidang Kegiatan</td><td>: Sosial, Pemberdayaan Masyarakat dan Digitalisasi</td></tr>
+              </table>
+            </div>
+
+            <div class="founder-card-block">
+              <h4 data-i18n="contactTitle">📞 Alamat dan Kontak</h4>
+              <table class="bio-table">
+                <tr><td data-i18n="contactAddress">Alamat</td><td>: <strong>Gentan, Sinduharjo, Ngaglik, Sleman</strong>, D.I. Yogyakarta</td></tr>
+                <tr><td>Website</td><td>: <a href="https://www.latifsafruddin.online" target="_blank" rel="noopener">www.latifsafruddin.online</a><br>&nbsp; <a href="https://www.ptwebdigitalmarketing.my.id" target="_blank" rel="noopener">www.ptwebdigitalmarketing.my.id</a></td></tr>
+                <tr><td>Email</td><td>: <a href="mailto:latifsafruddin2222@gmail.com">latifsafruddin2222@gmail.com</a></td></tr>
+                <tr><td>WhatsApp 1</td><td>: <a href="https://wa.me/628551236277" target="_blank" rel="noopener"><strong>0855 1236 277</strong></a></td></tr>
+                <tr><td>WhatsApp 2</td><td>: <a href="https://wa.me/6285878976277" target="_blank" rel="noopener"><strong>0858 7897 6277</strong></a></td></tr>
+              </table>
+              <div class="social-links" aria-label="Media Sosial Resmi">
+                <a class="social-pill" href="https://www.youtube.com/@latifsafruddinAI" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                  <span>YouTube</span>
+                </a>
+                <a class="social-pill" href="https://web.facebook.com/ceritakitapublisher?locale=id_ID" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg>
+                  <span>Facebook</span>
+                </a>
+                <a class="social-pill" href="https://www.instagram.com/latifsafruddin/" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+                  <span>Instagram</span>
+                </a>
+                <a class="social-pill" href="https://www.tiktok.com/@latifsafruddinai?lang=id-ID" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+                  <span>TikTok</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="founder-card-block">
+              <h4 data-i18n="skillsTitle">★ Bidang Keahlian dan Aktivitas</h4>
+              <ul class="skill-list">
+                <li><i>✓</i> <span data-i18n="skill1">Pemberdayaan masyarakat dan pengembangan desa</span></li>
+                <li><i>✓</i> <span data-i18n="skill2">Konsultasi dan implementasi teknologi AI</span></li>
+                <li><i>✓</i> <span data-i18n="skill3">Pengembangan website dan aplikasi digital</span></li>
+                <li><i>✓</i> <span data-i18n="skill4">Digital marketing dan pengembangan UMKM</span></li>
+                <li><i>✓</i> <span data-i18n="skill5">Content creator dan media digital</span></li>
+                <li><i>✓</i> <span data-i18n="skill6">Relawan sosial dan kegiatan keagamaan</span></li>
+              </ul>
+            </div>
+
+            <div class="ecosystem-bar">
+              <div class="ecosystem-items">
+                <div>🌐 PT Web Digital Marketing</div>
+                <div>🏠 Aplikasi RT Pintar</div>
+                <div>👥 Data Wargaku</div>
+              </div>
+              <div class="ecosystem-caption" data-i18n="ecosystemCaption">Menuju Masyarakat Digital yang Berdaya</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION KERJASAMA & PARTNER -->
+      <section id="partner" class="section partners-section">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" data-i18n="partnerEyebrow">EKOSISTEM &amp; JARINGAN KOLABORASI</span>
+            <h2 data-i18n="partnerTitle">Kerjasama &amp; Partner Digital.</h2>
+          </div>
+          <p data-i18n="partnerDesc">Sinergi platform media, penerbitan, edukasi AI, dakwah digital, dan pemberdayaan masyarakat untuk memperluas manfaat teknologi.</p>
+        </div>
+
+        <div class="partners-grid">
+          <a class="partner-card" href="https://ptwebdigitalmarketing.my.id/" target="_blank" rel="noopener">
+            <div>
+              <div class="partner-top"><span class="partner-badge">Agency &amp; Tech</span><span class="partner-icon">🌐</span></div>
+              <h3 style="margin-top:12px;">PT Web Digital Marketing</h3>
+              <p>Solusi pengembangan website, aplikasi digital, dan strategi pemasaran UMKM &amp; lembaga.</p>
+            </div>
+            <div class="partner-link"><span>ptwebdigitalmarketing.my.id</span><span>↗</span></div>
+          </a>
+
+          <a class="partner-card" href="http://jasakelolamedsos.web.id/" target="_blank" rel="noopener">
+            <div>
+              <div class="partner-top"><span class="partner-badge">Social Media</span><span class="partner-icon">📱</span></div>
+              <h3 style="margin-top:12px;">Jasa Kelola Medsos</h3>
+              <p>Layanan manajemen konten kreatif, branding, dan pengelolaan media sosial profesional.</p>
+            </div>
+            <div class="partner-link"><span>jasakelolamedsos.web.id</span><span>↗</span></div>
+          </a>
+
+          <a class="partner-card" href="https://mediadesaonlininfo.web.id/?m=1" target="_blank" rel="noopener">
+            <div>
+              <div class="partner-top"><span class="partner-badge">Media Desa</span><span class="partner-icon">🏘️</span></div>
+              <h3 style="margin-top:12px;">Media Desa Online Info</h3>
+              <p>Portal informasi, literasi digital, dan publikasi kegiatan pemberdayaan desa.</p>
+            </div>
+            <div class="partner-link"><span>mediadesaonlininfo.web.id</span><span>↗</span></div>
+          </a>
+
+          <a class="partner-card" href="https://latifsafruddinai-netizen.github.io/BELAJAR-AI-GURU/" target="_blank" rel="noopener">
+            <div>
+              <div class="partner-top"><span class="partner-badge">Edukasi AI</span><span class="partner-icon">🎓</span></div>
+              <h3 style="margin-top:12px;">Belajar AI untuk Guru</h3>
+              <p>Platform pembelajaran dan panduan pemanfaatan kecerdasan buatan bagi tenaga pendidik.</p>
+            </div>
+            <div class="partner-link"><span>.../BELAJAR-AI-GURU/</span><span>↗</span></div>
+          </a>
+
+          <a class="partner-card" href="https://latifsafruddinai-netizen.github.io/AI-DAKWAH/" target="_blank" rel="noopener">
+            <div>
+              <div class="partner-top"><span class="partner-badge">AI &amp; Dakwah</span><span class="partner-icon">🕌</span></div>
+              <h3 style="margin-top:12px;">AI Dakwah Digital</h3>
+              <p>Inovasi pemanfaatan teknologi AI untuk mendukung syiar, kajian, dan konten dakwah kreatif.</p>
+            </div>
+            <div class="partner-link"><span>.../AI-DAKWAH/</span><span>↗</span></div>
+          </a>
+
+          <a class="partner-card" href="http://ceritakitapublisher.my.id/" target="_blank" rel="noopener">
+            <div>
+              <div class="partner-top"><span class="partner-badge">Penerbitan</span><span class="partner-icon">📚</span></div>
+              <h3 style="margin-top:12px;">Cerita Kita Publisher</h3>
+              <p>Wadah penerbitan karya tulis, buku digital, dan literasi kreatif masyarakat.</p>
+            </div>
+            <div class="partner-link"><span>ceritakitapublisher.my.id</span><span>↗</span></div>
+          </a>
+
+          <a class="partner-card" href="https://ceritakitapublisher.web.id/" target="_blank" rel="noopener">
+            <div>
+              <div class="partner-top"><span class="partner-badge">Literasi Web</span><span class="partner-icon">✍️</span></div>
+              <h3 style="margin-top:12px;">Cerita Kita Publisher Web</h3>
+              <p>Portal katalog terbitan, ruang baca, dan kolaborasi penulis komunitas.</p>
+            </div>
+            <div class="partner-link"><span>ceritakitapublisher.web.id</span><span>↗</span></div>
+          </a>
+
+          <a class="partner-card" href="https://latifsafruddinia.web.id/" target="_blank" rel="noopener">
+            <div>
+              <div class="partner-top"><span class="partner-badge">AI &amp; Inovasi</span><span class="partner-icon">🤖</span></div>
+              <h3 style="margin-top:12px;">Latif Safruddin IA</h3>
+              <p>Pusat eksplorasi kecerdasan artifisial, riset digital, dan konsultasi teknologi terapan.</p>
+            </div>
+            <div class="partner-link"><span>latifsafruddinia.web.id</span><span>↗</span></div>
+          </a>
+
+          <a class="partner-card" href="https://latifsafruddin.my.id/" target="_blank" rel="noopener">
+            <div>
+              <div class="partner-top"><span class="partner-badge">Personal Hub</span><span class="partner-icon">💡</span></div>
+              <h3 style="margin-top:12px;">Latif Safruddin Portal</h3>
+              <p>Catatan gagasan, portofolio gerakan sosial, serta dokumentasi karya digital.</p>
+            </div>
+            <div class="partner-link"><span>latifsafruddin.my.id</span><span>↗</span></div>
+          </a>
+
+          <a class="partner-card" href="https://aisyahnaziya2222-web.github.io/aisyahku/" target="_blank" rel="noopener">
+            <div>
+              <div class="partner-top"><span class="partner-badge">Komunitas</span><span class="partner-icon">🌸</span></div>
+              <h3 style="margin-top:12px;">Aisyahku Digital</h3>
+              <p>Ruang kreasi, pembelajaran, dan portofolio digital generasi muda.</p>
+            </div>
+            <div class="partner-link"><span>.../aisyahku/</span><span>↗</span></div>
+          </a>
+
+          <a class="partner-card" href="https://notoatiresikiati-ops.github.io/NOTOATIKU/" target="_blank" rel="noopener">
+            <div>
+              <div class="partner-top"><span class="partner-badge">Refleksi &amp; Jiwa</span><span class="partner-icon">🌿</span></div>
+              <h3 style="margin-top:12px;">NotoAtiku</h3>
+              <p>Platform penguatan karakter, ketenangan hati, dan inspirasi kebaikan sehari-hari.</p>
+            </div>
+            <div class="partner-link"><span>.../NOTOATIKU/</span><span>↗</span></div>
+          </a>
+        </div>
+      </section>
+
+      <section id="program" class="section programs">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">RUANG TUMBUH BERSAMA</span>
+            <h2>Program untuk membuka kesempatan.</h2>
+          </div>
+          <p>Belajar dari dasar, berlatih secara nyata, lalu gunakan keterampilan untuk meningkatkan kualitas hidup.</p>
+        </div>
+
+        <div class="cards">
+          <article class="program-card dark">
+            <div>
+              <span class="num">01 / PENDIDIKAN</span>
+              <div class="symbol">⌘</div>
+              <h3>Generasi Cerdas Digital</h3>
+              <p>Literasi komputer, internet sehat, kreativitas, dan pengenalan teknologi untuk anak-anak dan pelajar.</p>
+            </div>
+            <a href="#daftar" onclick="selectProgram('Literasi Digital & Komputer')">Daftar program ↗</a>
+          </article>
+
+          <article class="program-card mint">
+            <div>
+              <span class="num">02 / KETERAMPILAN</span>
+              <div class="symbol">✳</div>
+              <h3>AI &amp; ChatGPT untuk Semua</h3>
+              <p>Belajar menggunakan AI secara bijak untuk belajar, bekerja, membuat karya, dan memecahkan masalah.</p>
+            </div>
+            <a href="#daftar" onclick="selectProgram('Belajar AI & ChatGPT')">Daftar program ↗</a>
+          </article>
+
+          <article class="program-card cream">
+            <div>
+              <span class="num">03 / EKONOMI</span>
+              <div class="symbol">↗</div>
+              <h3>UMKM Naik Digital</h3>
+              <p>Pendampingan pemasaran digital, konten, katalog, website, dan pengelolaan usaha.</p>
+            </div>
+            <a href="#daftar" onclick="selectProgram('Pendampingan Digitalisasi UMKM')">Daftar program ↗</a>
+          </article>
+
+          <article class="program-card blue">
+            <div>
+              <span class="num">04 / KOMUNITAS</span>
+              <div class="symbol">◎</div>
+              <h3>Desa &amp; Warga Digital</h3>
+              <p>Mendorong desa, komunitas, dan organisasi memanfaatkan teknologi untuk pelayanan dan pemberdayaan.</p>
+            </div>
+            <a href="#daftar" onclick="selectProgram('Digitalisasi Desa & Komunitas')">Daftar program ↗</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="dampak" class="impact">
+        <div>
+          <span class="eyebrow light">CARA KAMI BEKERJA</span>
+          <h2>Dari akses belajar<br>menjadi dampak nyata.</h2>
+        </div>
+        <div class="steps">
+          <div><b>01</b><h3>Jangkau</h3><p>Temukan anak, keluarga, UMKM, dan komunitas yang membutuhkan akses digital.</p></div>
+          <div><b>02</b><h3>Ajarkan</h3><p>Selenggarakan pelatihan praktis, pendampingan, dan ruang belajar yang ramah.</p></div>
+          <div><b>03</b><h3>Dampingi</h3><p>Bantu peserta menerapkan keterampilan dalam pendidikan, usaha, dan kehidupan.</p></div>
+          <div><b>04</b><h3>Ukur dampak</h3><p>Catat perkembangan, evaluasi program, dan laporkan manfaat secara terbuka.</p></div>
+        </div>
+      </section>
+
+      <section class="section join">
+        <div>
+          <span class="eyebrow">BERSAMA KITA BISA</span>
+          <h2>Satu keterampilan digital dapat mengubah masa depan.</h2>
+          <p>Jadilah peserta, relawan, mitra, atau pendukung gerakan inklusi digital.</p>
+        </div>
+        <a class="btn" href="#daftar">Mulai berpartisipasi ↗</a>
+      </section>
+
+      <!-- SECTION DONASI QRIS -->
+      <section id="donasi" class="section donate-section">
+        <div class="donate-copy">
+          <span class="eyebrow">DUKUNG GERAKAN INKLUSI DIGITAL</span>
+          <h2>Donasi untuk Semua.</h2>
+          <p>Setiap kontribusi Anda membantu menyediakan akses perangkat belajar, pelatihan komputer &amp; AI gratis bagi anak-anak kurang mampu, serta pendampingan digitalisasi bagi UMKM lokal.</p>
+
+          <div class="donate-points">
+            <div class="donate-point">
+              <span>✓</span>
+              <div><b>Beasiswa &amp; Akses Perangkat:</b> Mendukung fasilitas belajar komputer dan internet bagi pelajar di daerah.</div>
+            </div>
+            <div class="donate-point">
+              <span>✓</span>
+              <div><b>Pelatihan Terbuka &amp; Gratis:</b> Membiayai kelas literasi digital, AI, dan pendampingan warga secara berkelanjutan.</div>
+            </div>
+            <div class="donate-point">
+              <span>✓</span>
+              <div><b>Satu QRIS untuk Semua:</b> Mendukung pembayaran dari seluruh e-wallet (GoPay, OVO, DANA, ShopeePay, LinkAja) maupun Mobile Banking.</div>
+            </div>
+          </div>
+
+          <div class="nmid-box">
+            <span>NMID: <strong id="nmidText">ID2026643062659</strong></span>
+            <button type="button" class="copy-nmid" id="copyNmidBtn" onclick="copyNMID()" data-i18n="copyNmid">Salin NMID</button>
+          </div>
+        </div>
+
+        <div class="qris-wrapper">
+          <div class="qris-card">
+            <div class="qris-header">
+              <div class="qris-logo">
+                <b>QRIS</b>
+                <span>QR Code Standar<br>Pembayaran Nasional</span>
+              </div>
+              <span class="gpn-badge">GPN</span>
+            </div>
+
+            <div class="qris-merchant">JASA LATIF SAFRUDDIN</div>
+            <div class="qris-nmid">NMID: ID2026643062659</div>
+            <div class="qris-tid">A01</div>
+
+            <div class="qris-qr-box">
+              <!-- QR Code QRIS Standar -->
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="QR Code QRIS Jasa Latif Safruddin">
+                <rect width="100" height="100" fill="#ffffff"/>
+                <path d="M8,8 h24 v24 h-24 z M12,12 v16 h16 v-16 z M16,16 h8 v8 h-8 z" fill="#111111"/>
+                <path d="M68,8 h24 v24 h-24 z M72,12 v16 h16 v-16 z M76,16 h8 v8 h-8 z" fill="#111111"/>
+                <path d="M8,68 h24 v24 h-24 z M12,72 v16 h16 v-16 z M16,76 h8 v8 h-8 z" fill="#111111"/>
+                <path d="M38,10 h4 v4 h-4 z M46,10 h8 v4 h-8 z M58,10 h4 v8 h-4 z M38,18 h8 v4 h-8 z M50,18 h4 v4 h-4 z M42,26 h12 v4 h-12 z M58,26 h4 v4 h-4 z
+                         M10,38 h4 v8 h-4 z M18,38 h8 v4 h-8 z M30,38 h4 v4 h-4 z M38,38 h12 v4 h-12 z M54,38 h4 v8 h-4 z M62,38 h8 v4 h-8 z M74,38 h4 v4 h-4 z M84,38 h8 v8 h-8 z
+                         M14,48 h8 v4 h-8 z M26,48 h8 v8 h-8 z M40,48 h4 v4 h-4 z M48,46 h8 v8 h-8 z M62,48 h4 v4 h-4 z M70,48 h10 v4 h-10 z
+                         M10,58 h12 v4 h-12 z M36,58 h8 v4 h-8 z M48,58 h4 v8 h-4 z M56,58 h12 v4 h-12 z M74,58 h8 v4 h-8 z M86,56 h4 v8 h-4 z
+                         M38,68 h4 v8 h-4 z M46,70 h8 v4 h-8 z M60,68 h12 v12 h-12 z M64,72 v4 h4 v-4 z M76,68 h8 v4 h-8 z M88,70 h4 v8 h-4 z
+                         M38,82 h10 v4 h-10 z M52,80 h4 v8 h-4 z M60,84 h8 v4 h-8 z M72,82 h12 v4 h-12 z M86,84 h6 v6 h-6 z M42,88 h6 v4 h-6 z" fill="#111111"/>
+              </svg>
+            </div>
+
+            <div class="qris-tagline">SATU QRIS UNTUK SEMUA</div>
+            <div class="qris-sub">Cek aplikasi penyelenggara di: www.aspi-qris.id</div>
+            <div class="qris-meta">
+              Dicetak oleh: 93600815<br>
+              Versi cetak: 1.1.19.11.2026
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="daftar" class="section register">
+        <div class="register-intro">
+          <span class="eyebrow" data-i18n="regEyebrow">FORMULIR PARTISIPASI</span>
+          <h2 data-i18n="regTitle">Ambil langkah pertama.</h2>
+          <p data-i18n="regDesc">Isi formulir untuk mendaftar program. Tim kami akan menghubungi Anda untuk informasi dan proses berikutnya.</p>
+          <div class="privacy" data-i18n="regPrivacy">🔒 Data digunakan untuk keperluan komunikasi dan pengelolaan program. Mohon isi dengan informasi yang benar.</div>
+        </div>
+
+        <form id="regForm" class="form" onsubmit="handleRegister(event)">
+          <div id="formAlert" class="alert hidden"></div>
+
+          <label><span data-i18n="lblName">Nama lengkap *</span>
+            <input id="full_name" required maxlength="150" placeholder="Nama sesuai identitas">
+          </label>
+
+          <div class="form-row">
+            <label><span data-i18n="lblPhone">Nomor WhatsApp *</span>
+              <input id="phone" required maxlength="30" placeholder="08xxxxxxxxxx">
+            </label>
+            <label><span data-i18n="lblEmail">Email (opsional)</span>
+              <input type="email" id="email" placeholder="nama@email.com">
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label><span data-i18n="lblVillage">Desa/Kelurahan</span>
+              <input id="village" maxlength="150" placeholder="Nama desa/kelurahan">
+            </label>
+            <label><span data-i18n="lblDistrict">Kecamatan/Kabupaten</span>
+              <input id="district" maxlength="150" placeholder="Wilayah tempat tinggal">
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label><span data-i18n="lblType">Jenis peserta</span>
+              <select id="participant_type">
+                <option>Anak/Pelajar</option>
+                <option>Mahasiswa</option>
+                <option>Orang Tua/Warga</option>
+                <option>UMKM</option>
+                <option>Relawan</option>
+                <option>Lainnya</option>
+              </select>
+            </label>
+            <label><span data-i18n="lblProgram">Program yang diminati *</span>
+              <select id="program" required>
+                <option value="">Pilih program</option>
+                <option>Literasi Digital &amp; Komputer</option>
+                <option>Belajar AI &amp; ChatGPT</option>
+                <option>Kelas Kreativitas Digital Anak</option>
+                <option>Pendampingan Digitalisasi UMKM</option>
+                <option>Digitalisasi Desa &amp; Komunitas</option>
+                <option>Relawan Digital</option>
+                <option>Beasiswa dan Akses Belajar</option>
+              </select>
+            </label>
+          </div>
+
+          <label><span data-i18n="lblMotivation">Apa yang ingin Anda pelajari atau kontribusikan?</span>
+            <textarea id="motivation" rows="4" placeholder="Ceritakan kebutuhan atau motivasi Anda..."></textarea>
+          </label>
+
+          <label class="consent">
+            <input type="checkbox" id="consent" required>
+            <span data-i18n="lblConsent">Saya menyetujui data ini digunakan untuk proses pendaftaran dan komunikasi program.</span>
+          </label>
+
+          <button class="btn submit" type="submit" data-i18n="btnSubmit">Kirim Pendaftaran ↗</button>
+          <small class="muted" data-i18n="regFootNote">Pendaftaran tidak dipungut biaya kecuali diinformasikan secara resmi pada program tertentu.</small>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-brand">
+        <span class="brandmark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="32" y="39" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="23" fill="#ffffff" letter-spacing="-1">JLS</text>
+            <path d="M8 43 C20 53, 44 49, 55 24" stroke="#facc15" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M55 15 L56.8 19.2 L61 21 L56.8 22.8 L55 27 L53.2 22.8 L49 21 L53.2 19.2 Z" fill="#fde047"/>
+          </svg>
+        </span>
+        <div>
+          <b>PT JASA LATIF SAFRUDDIN</b>
+          <p data-i18n="footerSlogan">Teknologi untuk Semua, Masa Depan untuk Bersama.</p>
+          <p style="font-size:12px;color:#cbd5e1;margin-top:6px;">
+            📍 Gentan, Sinduharjo, Ngaglik, Sleman, D.I. Yogyakarta &nbsp;|&nbsp;
+            📱 WA: <a href="https://wa.me/628551236277" target="_blank" rel="noopener" style="color:#fde047;">0855 1236 277</a> /
+            <a href="https://wa.me/6285878976277" target="_blank" rel="noopener" style="color:#fde047;">0858 7897 6277</a>
+          </p>
+          <div class="social-links" style="margin-top:12px;">
+            <a class="social-pill" href="https://www.youtube.com/@latifsafruddinAI" target="_blank" rel="noopener">YouTube @latifsafruddinAI</a>
+            <a class="social-pill" href="https://web.facebook.com/ceritakitapublisher?locale=id_ID" target="_blank" rel="noopener">Facebook</a>
+            <a class="social-pill" href="https://www.instagram.com/latifsafruddin/" target="_blank" rel="noopener">Instagram @latifsafruddin</a>
+            <a class="social-pill" href="https://www.tiktok.com/@latifsafruddinai?lang=id-ID" target="_blank" rel="noopener">TikTok @latifsafruddinai</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 PT Jasa Latif Safruddin. Semua hak dilindungi.</span>
+        <a href="javascript:void(0)" onclick="toggleView('admin')">Panel pengelola ↗</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- TAMPILAN PANEL ADMIN (SIMULASI INTERAKTIF) -->
+  <div id="adminView" class="dash hidden">
+    <aside class="sidebar">
+      <a class="brand" href="javascript:void(0)" onclick="toggleView('public')">
+        <span class="brandmark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="32" y="39" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="23" fill="#ffffff" letter-spacing="-1">JLS</text>
+            <path d="M8 43 C20 53, 44 49, 55 24" stroke="#facc15" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M55 15 L56.8 19.2 L61 21 L56.8 22.8 L55 27 L53.2 22.8 L49 21 L53.2 19.2 Z" fill="#fde047"/>
+          </svg>
+        </span>
+        <span>PT JASA LATIF<small>ADMINISTRATION</small></span>
+      </a>
+      <div class="side-label">MENU UTAMA</div>
+      <a class="side-active" href="javascript:void(0)">▦ &nbsp; Dashboard</a>
+      <a href="javascript:void(0)" onclick="toggleView('public', '#program')">◇ &nbsp; Program publik</a>
+      <a href="javascript:void(0)" onclick="toggleView('public', '#daftar')">＋ &nbsp; Form pendaftaran</a>
+      <div class="side-bottom">
+        <button type="button" class="side-link" onclick="toggleView('public')">↪ Kembali ke Website</button>
+      </div>
+    </aside>
+
+    <main class="dash-main">
+      <header class="dash-head">
+        <div>
+          <span class="eyebrow">RINGKASAN PENGELOLAAN</span>
+          <h1>Dashboard program</h1>
+          <p>Selamat datang, Administrator. Berikut ringkasan partisipasi masyarakat.</p>
+        </div>
+        <button type="button" class="btn" onclick="toggleView('public')">Lihat website ↗</button>
+      </header>
+
+      <div class="stats">
+        <div>
+          <span>Total pendaftar</span>
+          <b id="statTotal">0</b>
+          <small>Seluruh pendaftaran masuk</small>
+        </div>
+        <div>
+          <span>Perlu ditindaklanjuti</span>
+          <b id="statNew">0</b>
+          <small>Status baru</small>
+        </div>
+        <div>
+          <span>Dalam proses</span>
+          <b id="statActive">0</b>
+          <small>Dihubungi hingga pendampingan</small>
+        </div>
+      </div>
+
+      <section class="table-panel">
+        <div class="table-title">
+          <div>
+            <h2>Data pendaftaran</h2>
+            <p>Kelola peserta dan perbarui status tindak lanjut.</p>
+          </div>
+          <button type="button" class="export" onclick="exportCSV()">↓ Ekspor CSV</button>
+        </div>
+
+        <div class="filters">
+          <input id="filterSearch" placeholder="Cari nama, WhatsApp, kode..." oninput="renderAdminTable()">
+          <select id="filterStatus" onchange="renderAdminTable()">
+            <option value="">Semua status</option>
+            <option>Baru</option>
+            <option>Dihubungi</option>
+            <option>Diterima</option>
+            <option>Dalam Pendampingan</option>
+            <option>Selesai</option>
+            <option>Ditolak</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>KODE / TANGGAL</th>
+                <th>PESERTA</th>
+                <th>PROGRAM</th>
+                <th>WHATSAPP</th>
+                <th>STATUS</th>
+                <th>UBAH STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+        <p class="table-foot">Menampilkan data pendaftaran tersimpan secara lokal (simulasi database MySQL).</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Data awal simulasi database
+    const defaultRegistrations = [
+      {
+        id: 1,
+        code: 'JLS-261128-A1B2C3',
+        created_at: '2026-11-28 09:15:00',
+        full_name: 'Siti Rahmawati',
+        email: 'siti.umkm@contoh.id',
+        phone: '081234567890',
+        village: 'Sukamaju',
+        district: 'Cianjur',
+        program: 'Pendampingan Digitalisasi UMKM',
+        participant_type: 'UMKM',
+        motivation: 'Ingin belajar membuat katalog produk dan pemasaran online.',
+        status: 'Dalam Pendampingan'
+      },
+      {
+        id: 2,
+        code: 'JLS-261129-D4E5F6',
+        created_at: '2026-11-29 10:30:00',
+        full_name: 'Ahmad Fauzi',
+        email: '',
+        phone: '085711223344',
+        village: 'Mekarsari',
+        district: 'Bandung',
+        program: 'Belajar AI & ChatGPT',
+        participant_type: 'Mahasiswa',
+        motivation: 'Memanfaatkan AI untuk riset tugas akhir dan produktivitas.',
+        status: 'Baru'
+      }
+    ];
+
+    let registrations = JSON.parse(localStorage.getItem('jls_registrations')) || defaultRegistrations;
+
+    // Kamus 3 Bahasa: Indonesia (id), Inggris (en), Jawa (jv)
+    const translations = {
+      id: {
+        brandSub: 'PERUSAHAAN SOSIAL & DIGITALISASI',
+        navAbout: 'Tentang',
+        navProfile: 'Profil Pendiri',
+        navProgram: 'Program',
+        navPartner: 'Partner',
+        navImpact: 'Dampak',
+        navDonate: 'Donasi',
+        navRegister: 'Daftar Program',
+        heroEyebrow: 'INKLUSI DIGITAL • PEMBERDAYAAN • MASA DEPAN',
+        heroTitle: 'Teknologi untuk Semua,<br><em>Masa Depan untuk Bersama.</em>',
+        heroDesc: 'Kami membuka akses pengetahuan, keterampilan, dan pendampingan digital bagi anak-anak, keluarga kurang mampu, pelaku UMKM, serta masyarakat luas.',
+        heroCta: 'Ikut Program',
+        heroLink: 'Kenali gerakan kami →',
+        heroNoteBold: 'Digital bukan hak segelintir orang.',
+        heroNoteSub: 'Setiap anak dan warga berhak punya kesempatan untuk maju.',
+        aboutEyebrow: 'TENTANG KAMI',
+        aboutTitle: 'Menghubungkan masyarakat dengan peluang di era digital.',
+        aboutP1: 'PT Jasa Latif Safruddin hadir dengan pendekatan perusahaan sosial: mengembangkan layanan digital sekaligus memperluas manfaat teknologi untuk masyarakat yang membutuhkan.',
+        aboutP2: 'Kami percaya keterbatasan ekonomi tidak boleh menjadi penghalang seseorang untuk belajar, tumbuh, dan berpartisipasi dalam dunia digital.',
+        val1: 'Inklusif',
+        val2: 'Kolaboratif',
+        val3: 'Berdampak',
+        founderEyebrow: 'PROFIL PENDIRI & PENGGERAK',
+        founderTagline: 'Berkarya untuk Sesama',
+        founderAboutTitle: '✒ Tentang Saya',
+        founderAboutP1: '<strong>Latif Safruddin</strong> adalah seorang penggerak sosial, pemerhati desa, pengusaha, dan pengembang digital yang peduli terhadap pemberdayaan masyarakat serta pemanfaatan teknologi untuk kemajuan bersama.',
+        founderAboutP2: 'Melalui <strong>PT Web Digital Marketing</strong> dan <strong>PT Jasa Latif Safruddin</strong>, saya mengembangkan solusi digital: website, aplikasi, konsultasi AI, digital marketing, dan inovasi untuk UMKM, lembaga, organisasi, dan masyarakat.',
+        founderQuoteText: '“Sebaik-baiknya manusia adalah mereka yang mampu memberikan manfaat bagi sesama. Berkarya tidak harus menunggu kaya, bergerak tidak harus menunggu sempurna.”',
+        founderRole: 'Penggerak Sosial | Pemerhati Desa | Konsultan AI | Pengembang Digital',
+        bioTitle: '👤 Biodata Singkat',
+        bioName: 'Nama Lengkap',
+        bioBirthPlace: 'Tempat Lahir',
+        bioBirthDate: 'Tanggal Lahir',
+        bioNation: 'Kewarganegaraan',
+        bioJob: 'Profesi',
+        bioPosition: 'Jabatan',
+        bioOrg: 'Organisasi',
+        bioField: 'Bidang Kegiatan',
+        contactTitle: '📞 Alamat dan Kontak',
+        contactAddress: 'Alamat',
+        skillsTitle: '★ Bidang Keahlian dan Aktivitas',
+        skill1: 'Pemberdayaan masyarakat dan pengembangan desa',
+        skill2: 'Konsultasi dan implementasi teknologi AI',
+        skill3: 'Pengembangan website dan aplikasi digital',
+        skill4: 'Digital marketing dan pengembangan UMKM',
+        skill5: 'Content creator dan media digital',
+        skill6: 'Relawan sosial dan kegiatan keagamaan',
+        ecosystemCaption: 'Menuju Masyarakat Digital yang Berdaya',
+        partnerEyebrow: 'EKOSISTEM & JARINGAN KOLABORASI',
+        partnerTitle: 'Kerjasama & Partner Digital.',
+        partnerDesc: 'Sinergi platform media, penerbitan, edukasi AI, dakwah digital, dan pemberdayaan masyarakat untuk memperluas manfaat teknologi.',
+        progEyebrow: 'RUANG TUMBUH BERSAMA',
+        progTitle: 'Program untuk membuka kesempatan.',
+        progDesc: 'Belajar dari dasar, berlatih secara nyata, lalu gunakan keterampilan untuk meningkatkan kualitas hidup.',
+        prog1Title: 'Generasi Cerdas Digital',
+        prog1Desc: 'Literasi komputer, internet sehat, kreativitas, dan pengenalan teknologi untuk anak-anak dan pelajar.',
+        prog2Title: 'AI & ChatGPT untuk Semua',
+        prog2Desc: 'Belajar menggunakan AI secara bijak untuk belajar, bekerja, membuat karya, dan memecahkan masalah.',
+        prog3Title: 'UMKM Naik Digital',
+        prog3Desc: 'Pendampingan pemasaran digital, konten, katalog, website, dan pengelolaan usaha.',
+        prog4Title: 'Desa & Warga Digital',
+        prog4Desc: 'Mendorong desa, komunitas, dan organisasi memanfaatkan teknologi untuk pelayanan dan pemberdayaan.',
+        progCta: 'Daftar program ↗',
+        impactEyebrow: 'CARA KAMI BEKERJA',
+        impactTitle: 'Dari akses belajar<br>menjadi dampak nyata.',
+        step1Title: 'Jangkau',
+        step1Desc: 'Temukan anak, keluarga, UMKM, dan komunitas yang membutuhkan akses digital.',
+        step2Title: 'Ajarkan',
+        step2Desc: 'Selenggarakan pelatihan praktis, pendampingan, dan ruang belajar yang ramah.',
+        step3Title: 'Dampingi',
+        step3Desc: 'Bantu peserta menerapkan keterampilan dalam pendidikan, usaha, dan kehidupan.',
+        step4Title: 'Ukur dampak',
+        step4Desc: 'Catat perkembangan, evaluasi program, dan laporkan manfaat secara terbuka.',
+        joinEyebrow: 'BERSAMA KITA BISA',
+        joinTitle: 'Satu keterampilan digital dapat mengubah masa depan.',
+        joinDesc: 'Jadilah peserta, relawan, mitra, atau pendukung gerakan inklusi digital.',
+        joinCta: 'Mulai berpartisipasi ↗',
+        donateEyebrow: 'DUKUNG GERAKAN INKLUSI DIGITAL',
+        donateTitle: 'Donasi untuk Semua.',
+        donateDesc: 'Setiap kontribusi Anda membantu menyediakan akses perangkat belajar, pelatihan komputer & AI gratis bagi anak-anak kurang mampu, serta pendampingan digitalisasi bagi UMKM lokal.',
+        donateP1: '<b>Beasiswa & Akses Perangkat:</b> Mendukung fasilitas belajar komputer dan internet bagi pelajar di daerah.',
+        donateP2: '<b>Pelatihan Terbuka & Gratis:</b> Membiayai kelas literasi digital, AI, dan pendampingan warga secara berkelanjutan.',
+        donateP3: '<b>Satu QRIS untuk Semua:</b> Mendukung pembayaran dari seluruh e-wallet (GoPay, OVO, DANA, ShopeePay, LinkAja) maupun Mobile Banking.',
+        copyNmid: 'Salin NMID',
+        regEyebrow: 'FORMULIR PARTISIPASI',
+        regTitle: 'Ambil langkah pertama.',
+        regDesc: 'Isi formulir untuk mendaftar program. Tim kami akan menghubungi Anda untuk informasi dan proses berikutnya.',
+        regPrivacy: '🔒 Data digunakan untuk keperluan komunikasi dan pengelolaan program. Mohon isi dengan informasi yang benar.',
+        lblName: 'Nama lengkap *',
+        lblPhone: 'Nomor WhatsApp *',
+        lblEmail: 'Email (opsional)',
+        lblVillage: 'Desa/Kelurahan',
+        lblDistrict: 'Kecamatan/Kabupaten',
+        lblType: 'Jenis peserta',
+        lblProgram: 'Program yang diminati *',
+        lblMotivation: 'Apa yang ingin Anda pelajari atau kontribusikan?',
+        lblConsent: 'Saya menyetujui data ini digunakan untuk proses pendaftaran dan komunikasi program.',
+        btnSubmit: 'Kirim Pendaftaran ↗',
+        regFootNote: 'Pendaftaran tidak dipungut biaya kecuali diinformasikan secara resmi pada program tertentu.',
+        footerSlogan: 'Teknologi untuk Semua, Masa Depan untuk Bersama.'
+      },
+      en: {
+        brandSub: 'SOCIAL ENTERPRISE & DIGITALIZATION',
+        navAbout: 'About',
+        navProfile: 'Founder',
+        navProgram: 'Programs',
+        navPartner: 'Partners',
+        navImpact: 'Impact',
+        navDonate: 'Donate',
+        navRegister: 'Join Program',
+        heroEyebrow: 'DIGITAL INCLUSION • EMPOWERMENT • FUTURE',
+        heroTitle: 'Technology for All,<br><em>A Future for Everyone.</em>',
+        heroDesc: 'We open access to knowledge, digital skills, and mentoring for children, underprivileged families, MSMEs, and the wider community.',
+        heroCta: 'Join Program',
+        heroLink: 'Explore our movement →',
+        heroNoteBold: 'Digital is not a privilege for a few.',
+        heroNoteSub: 'Every child and citizen deserves the opportunity to thrive.',
+        aboutEyebrow: 'ABOUT US',
+        aboutTitle: 'Connecting communities with opportunities in the digital era.',
+        aboutP1: 'PT Jasa Latif Safruddin operates as a social enterprise: developing digital services while expanding the benefits of technology for communities in need.',
+        aboutP2: 'We believe economic limitations should never prevent anyone from learning, growing, and participating in the digital world.',
+        val1: 'Inclusive',
+        val2: 'Collaborative',
+        val3: 'Impactful',
+        founderEyebrow: 'FOUNDER & SOCIAL MOVER PROFILE',
+        founderTagline: 'Working for Humanity',
+        founderAboutTitle: '✒ About Me',
+        founderAboutP1: '<strong>Latif Safruddin</strong> is a social mover, village observer, entrepreneur, and digital developer dedicated to community empowerment and leveraging technology for shared progress.',
+        founderAboutP2: 'Through <strong>PT Web Digital Marketing</strong> and <strong>PT Jasa Latif Safruddin</strong>, I develop digital solutions: websites, applications, AI consulting, digital marketing, and innovations for MSMEs, institutions, and communities.',
+        founderQuoteText: '“The best of people are those who bring the most benefit to others. Creating does not have to wait until you are rich; taking action does not have to wait until you are perfect.”',
+        founderRole: 'Social Mover | Village Observer | AI Consultant | Digital Developer',
+        bioTitle: '👤 Brief Biography',
+        bioName: 'Full Name',
+        bioBirthPlace: 'Place of Birth',
+        bioBirthDate: 'Date of Birth',
+        bioNation: 'Nationality',
+        bioJob: 'Profession',
+        bioPosition: 'Position',
+        bioOrg: 'Organization',
+        bioField: 'Focus Area',
+        contactTitle: '📞 Address & Contact',
+        contactAddress: 'Address',
+        skillsTitle: '★ Areas of Expertise & Activities',
+        skill1: 'Community empowerment and village development',
+        skill2: 'AI technology consulting and implementation',
+        skill3: 'Website and digital application development',
+        skill4: 'Digital marketing and MSME growth',
+        skill5: 'Content creation and digital media',
+        skill6: 'Social volunteering and religious activities',
+        ecosystemCaption: 'Towards an Empowered Digital Society',
+        partnerEyebrow: 'ECOSYSTEM & COLLABORATION NETWORK',
+        partnerTitle: 'Partnerships & Digital Partners.',
+        partnerDesc: 'Synergy across media platforms, publishing, AI education, digital outreach, and community empowerment to expand technology benefits.',
+        progEyebrow: 'GROWING TOGETHER',
+        progTitle: 'Programs to unlock new opportunities.',
+        progDesc: 'Learn from the basics, practice on real projects, and apply skills to improve your quality of life.',
+        prog1Title: 'Digital Smart Generation',
+        prog1Desc: 'Computer literacy, safe internet, creativity, and technology introduction for children and students.',
+        prog2Title: 'AI & ChatGPT for Everyone',
+        prog2Desc: 'Learn to use AI wisely for studying, working, creating, and solving everyday problems.',
+        prog3Title: 'MSMEs Go Digital',
+        prog3Desc: 'Mentoring in digital marketing, content creation, catalogs, websites, and business management.',
+        prog4Title: 'Digital Villages & Communities',
+        prog4Desc: 'Empowering villages, communities, and organizations to utilize technology for public service.',
+        progCta: 'Register now ↗',
+        impactEyebrow: 'HOW WE WORK',
+        impactTitle: 'From learning access<br>to real-world impact.',
+        step1Title: 'Reach Out',
+        step1Desc: 'Identify children, families, MSMEs, and communities needing digital access.',
+        step2Title: 'Teach',
+        step2Desc: 'Organize practical training, mentoring, and welcoming learning spaces.',
+        step3Title: 'Mentor',
+        step3Desc: 'Help participants apply digital skills in education, business, and daily life.',
+        step4Title: 'Measure Impact',
+        step4Desc: 'Track progress, evaluate programs, and report social benefits transparently.',
+        joinEyebrow: 'TOGETHER WE CAN',
+        joinTitle: 'One digital skill can transform a future.',
+        joinDesc: 'Become a participant, volunteer, partner, or supporter of digital inclusion.',
+        joinCta: 'Start participating ↗',
+        donateEyebrow: 'SUPPORT DIGITAL INCLUSION',
+        donateTitle: 'Donate for Everyone.',
+        donateDesc: 'Every contribution helps provide learning devices, free computer & AI training for underprivileged children, and digital mentoring for local MSMEs.',
+        donateP1: '<b>Scholarships & Devices:</b> Supporting computer and internet learning facilities for rural students.',
+        donateP2: '<b>Free Open Training:</b> Funding sustainable digital literacy, AI classes, and community mentoring.',
+        donateP3: '<b>One QRIS for All:</b> Supports all Indonesian e-wallets (GoPay, OVO, DANA, ShopeePay, LinkAja) and Mobile Banking.',
+        copyNmid: 'Copy NMID',
+        regEyebrow: 'PARTICIPATION FORM',
+        regTitle: 'Take the first step.',
+        regDesc: 'Fill out the form to register for a program. Our team will contact you for the next steps.',
+        regPrivacy: '🔒 Your data is used strictly for program communication and management. Please provide accurate details.',
+        lblName: 'Full name *',
+        lblPhone: 'WhatsApp number *',
+        lblEmail: 'Email (optional)',
+        lblVillage: 'Village / Sub-district',
+        lblDistrict: 'District / Regency',
+        lblType: 'Participant type',
+        lblProgram: 'Preferred program *',
+        lblMotivation: 'What would you like to learn or contribute?',
+        lblConsent: 'I agree that this data may be used for program registration and communication.',
+        btnSubmit: 'Submit Registration ↗',
+        regFootNote: 'Registration is free of charge unless officially stated for specific programs.',
+        footerSlogan: 'Technology for All, A Future for Everyone.'
+      },
+      jv: {
+        brandSub: 'PERUSAHAAN SOSIAL & DIGITALISASI',
+        navAbout: 'Babagan',
+        navProfile: 'Profil Pangarsa',
+        navProgram: 'Program',
+        navPartner: 'Mitra',
+        navImpact: 'Dampak',
+        navDonate: 'Donasi',
+        navRegister: 'Ndhaftar Program',
+        heroEyebrow: 'INKLUSI DIGITAL • PEMBERDAYAAN • MASA DEPAN',
+        heroTitle: 'Teknologi kagem Sedaya,<br><em>Masa Depan kagem Sesarengan.</em>',
+        heroDesc: 'Kula mbikak akses kawruh, katrampilan, lan pendampingan digital kagem lare-lare, kulawarga kirang mampu, pelaku UMKM, saha masyarakat umum.',
+        heroCta: 'Ndherek Program',
+        heroLink: 'Tepangi gerakan kula →',
+        heroNoteBold: 'Digital sanes hak tiyang sekedhik.',
+        heroNoteSub: 'Saben lare lan warga gadhah hak lan kalodhangan kagem maju.',
+        aboutEyebrow: 'BABAGAN KULA',
+        aboutTitle: 'Nyambungaken masyarakat kaliyan kalodhangan ing jaman digital.',
+        aboutP1: 'PT Jasa Latif Safruddin hadir kanthi pendekatan perusahaan sosial: ngembangaken layanan digital saha njembaraken manfaat teknologi kagem masyarakat ingkang mbetahaken.',
+        aboutP2: 'Kula pitados winatesing ekonomi mboten pareng dados pepalang sinten kemawon kagem sinau, tuwuh, lan ndherek ing donya digital.',
+        val1: 'Inklusif',
+        val2: 'Kolaboratif',
+        val3: 'Migunani',
+        founderEyebrow: 'PROFIL PENDIRI & PENGGERAK',
+        founderTagline: 'Makarya kagem Sesami',
+        founderAboutTitle: '✒ Babagan Kula',
+        founderAboutP1: '<strong>Latif Safruddin</strong> inggih punika penggerak sosial, pemerhati desa, pengusaha, lan pengembang digital ingkang peduli dhumateng pemberdayaan masyarakat saha pemanfaatan teknologi kagem kamajengan sesarengan.',
+        founderAboutP2: 'Lumantar <strong>PT Web Digital Marketing</strong> lan <strong>PT Jasa Latif Safruddin</strong>, kula ngembangaken solusi digital: website, aplikasi, konsultasi AI, digital marketing, lan inovasi kagem UMKM, lembaga, organisasi, saha masyarakat.',
+        founderQuoteText: '“Saestu-saestuning manungsa inggih punika ingkang saged paring manfaat dhumateng sesami. Makarya mboten kedah ngrantos sugih, tumindak mboten kedah ngrantos sampurna.”',
+        founderRole: 'Penggerak Sosial | Pemerhati Desa | Konsultan AI | Pengembang Digital',
+        bioTitle: '👤 Biodata Ringkes',
+        bioName: 'Asma Jangkep',
+        bioBirthPlace: 'Papan Wiyosan',
+        bioBirthDate: 'Tanggal Wiyosan',
+        bioNation: 'Kewarganegaraan',
+        bioJob: 'Pakaryan',
+        bioPosition: 'Jabatan',
+        bioOrg: 'Organisasi',
+        bioField: 'Bidang Kegiyatan',
+        contactTitle: '📞 Alamat lan Kontak',
+        contactAddress: 'Alamat',
+        skillsTitle: '★ Bidang Keahlian lan Aktivitas',
+        skill1: 'Pemberdayaan masyarakat lan pangembangan desa',
+        skill2: 'Konsultasi lan implementasi teknologi AI',
+        skill3: 'Pangembangan website lan aplikasi digital',
+        skill4: 'Digital marketing lan pangembangan UMKM',
+        skill5: 'Content creator lan media digital',
+        skill6: 'Relawan sosial lan kegiyatan keagamaan',
+        ecosystemCaption: 'Tumuju Masyarakat Digital ingkang Berdaya',
+        partnerEyebrow: 'EKOSISTEM & JARINGAN KOLABORASI',
+        partnerTitle: 'Kerjasama & Mitra Digital.',
+        partnerDesc: 'Sinergi platform media, penerbitan, edukasi AI, dakwah digital, lan pemberdayaan masyarakat kagem njembaraken manfaat teknologi.',
+        progEyebrow: 'PAPAN TUWUH SESARENGAN',
+        progTitle: 'Program kagem mbikak kalodhangan.',
+        progDesc: 'Sinau saking dhasar, latihan kanthi nyata, lajeng ginakaken katrampilan kagem ningkataken kualitas gesang.',
+        prog1Title: 'Generasi Cerdas Digital',
+        prog1Desc: 'Literasi komputer, internet sehat, kreativitas, lan nepangaken teknologi kagem lare-lare saha pelajar.',
+        prog2Title: 'AI & ChatGPT kagem Sedaya',
+        prog2Desc: 'Sinau ngginakaken AI kanthi wicaksana kagem sinau, nyambut damel, damel karya, lan ngrampungi perkawis.',
+        prog3Title: 'UMKM Minggah Digital',
+        prog3Desc: 'Pendampingan pemasaran digital, konten, katalog, website, lan pengelolaan usaha.',
+        prog4Title: 'Desa & Warga Digital',
+        prog4Desc: 'Nyengkuyung desa, komunitas, lan organisasi ngginakaken teknologi kagem pelayanan lan pemberdayaan.',
+        progCta: 'Ndhaftar program ↗',
+        impactEyebrow: 'CARA KULA MAKARYA',
+        impactTitle: 'Saking akses sinau<br>dados dampak nyata.',
+        step1Title: 'Nggayuh',
+        step1Desc: 'Madosi lare, kulawarga, UMKM, lan komunitas ingkang mbetahaken akses digital.',
+        step2Title: 'Mucal',
+        step2Desc: 'Ngawontenaken pelatihan praktis, pendampingan, lan papan sinau ingkang grapyak.',
+        step3Title: 'Ndampingi',
+        step3Desc: 'Mbiyantu peserta ngetrapaken katrampilan ing pendidikan, usaha, lan gesang padintenan.',
+        step4Title: 'Ngukur dampak',
+        step4Desc: 'Nyathet perkembangan, evaluasi program, lan nglaporaken manfaat kanthi tinarbuka.',
+        joinEyebrow: 'SESARENGAN KULA SAGED',
+        joinTitle: 'Setunggal katrampilan digital saged ngowahi masa depan.',
+        joinDesc: 'Dadosa peserta, relawan, mitra, utawi panyengkuyung gerakan inklusi digital.',
+        joinCta: 'Wiwiti ndherek ↗',
+        donateEyebrow: 'NYENGKUYUNG GERAKAN INKLUSI DIGITAL',
+        donateTitle: 'Donasi kagem Sedaya.',
+        donateDesc: 'Saben sumbangsih panjenengan mbiyantu nyawisaken akses piranti sinau, pelatihan komputer & AI gratis kagem lare-lare kirang mampu, saha pendampingan digitalisasi UMKM.',
+        donateP1: '<b>Beasiswa & Akses Piranti:</b> Nyengkuyung fasilitas sinau komputer lan internet kagem pelajar ing dhaerah.',
+        donateP2: '<b>Pelatihan Tinarbuka & Gratis:</b> Mbiayai kelas literasi digital, AI, lan pendampingan warga kanthi lestari.',
+        donateP3: '<b>Setunggal QRIS kagem Sedaya:</b> Nyengkuyung pembayaran saking sedaya e-wallet (GoPay, OVO, DANA, ShopeePay, LinkAja) saha Mobile Banking.',
+        copyNmid: 'Salin NMID',
+        regEyebrow: 'FORMULIR PARTISIPASI',
+        regTitle: 'Jupuk jangkah sepisan.',
+        regDesc: 'Isi formulir kagem ndhaftar program. Tim kula badhe ngubungi panjenengan kagem informasi salajengipun.',
+        regPrivacy: '🔒 Data dipunginakaken kagem kaperluan komunikasi lan pengelolaan program. Mangga dipunisi kanthi leres.',
+        lblName: 'Asma jangkep *',
+        lblPhone: 'Nomer WhatsApp *',
+        lblEmail: 'Email (opsional)',
+        lblVillage: 'Desa/Kalurahan',
+        lblDistrict: 'Kapanewon/Kabupaten',
+        lblType: 'Jinis peserta',
+        lblProgram: 'Program ingkang dipunkajengaken *',
+        lblMotivation: 'Punapa ingkang badhe panjenengan sinau utawi sumbangaken?',
+        lblConsent: 'Kula sarujuk data punika dipunginakaken kagem proses pendaftaran lan komunikasi program.',
+        btnSubmit: 'Kintun Pendaftaran ↗',
+        regFootNote: 'Pendaftaran mboten dipunpundhut biaya kejawi dipunwartakaken kanthi resmi ing program tartamtu.',
+        footerSlogan: 'Teknologi kagem Sedaya, Masa Depan kagem Sesarengan.'
+      }
+    };
+
+    function setLanguage(lang) {
+      localStorage.setItem('jls_lang', lang);
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      const dict = translations[lang] || translations.id;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('jls_theme', next);
+      updateThemeIcon(next);
+    }
+
+    function updateThemeIcon(theme) {
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+    }
+
+    // Inisialisasi bahasa & tema tersimpan
+    (function initPreferences() {
+      const savedTheme = localStorage.getItem('jls_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      updateThemeIcon(savedTheme);
+
+      const savedLang = localStorage.getItem('jls_lang') || 'id';
+      setLanguage(savedLang);
+    })();
+
+    function saveToStorage() {
+      localStorage.setItem('jls_registrations', JSON.stringify(registrations));
+    }
+
+    function toggleView(view, hash = '') {
+      const publicView = document.getElementById('publicView');
+      const adminView = document.getElementById('adminView');
+
+      if (view === 'admin') {
+        publicView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        renderAdminTable();
+        window.scrollTo(0, 0);
+      } else {
+        adminView.classList.add('hidden');
+        publicView.classList.remove('hidden');
+        if (hash) {
+          const el = document.querySelector(hash);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.scrollTo(0, 0);
+        }
+      }
+    }
+
+    function selectProgram(programName) {
+      const select = document.getElementById('program');
+      select.value = programName;
+    }
+
+    function copyNMID() {
+      const nmid = document.getElementById('nmidText').textContent;
+      const tempInput = document.createElement('input');
+      tempInput.value = nmid;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const btn = document.getElementById('copyNmidBtn');
+      const original = btn.textContent;
+      btn.textContent = 'Tersalin ✓';
+      setTimeout(() => { btn.textContent = original; }, 2000);
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const alertBox = document.getElementById('formAlert');
+      const fullName = document.getElementById('full_name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const program = document.getElementById('program').value;
+      const consent = document.getElementById('consent').checked;
+
+      if (!fullName || !phone || !program || !consent) {
+        alertBox.className = 'alert error';
+        alertBox.textContent = 'Lengkapi nama, nomor WhatsApp, program, dan persetujuan.';
+        alertBox.classList.remove('hidden');
+        return;
+      }
+
+      const randomHex = Math.random().toString(16).substring(2, 8).toUpperCase();
+      const dateStr = new Date().toISOString().slice(2, 10).replace(/-/g, '');
+      const code = `JLS-${dateStr}-${randomHex}`;
+
+      const newEntry = {
+        id: Date.now(),
+        code: code,
+        created_at: new Date().toLocaleString('id-ID'),
+        full_name: fullName,
+        email: document.getElementById('email').value.trim(),
+        phone: phone,
+        village: document.getElementById('village').value.trim(),
+        district: document.getElementById('district').value.trim(),
+        program: program,
+        participant_type: document.getElementById('participant_type').value,
+        motivation: document.getElementById('motivation').value.trim(),
+        status: 'Baru'
+      };
+
+      registrations.unshift(newEntry);
+      saveToStorage();
+
+      alertBox.className = 'alert success';
+      alertBox.textContent = `Pendaftaran berhasil. Simpan kode pendaftaran Anda: ${code}`;
+      alertBox.classList.remove('hidden');
+      document.getElementById('regForm').reset();
+    }
+
+    function renderAdminTable() {
+      const search = document.getElementById('filterSearch').value.toLowerCase();
+      const statusFilter = document.getElementById('filterStatus').value;
+      const tbody = document.getElementById('adminTableBody');
+
+      // Update statistik
+      document.getElementById('statTotal').textContent = registrations.length;
+      document.getElementById('statNew').textContent = registrations.filter(r => r.status === 'Baru').length;
+      document.getElementById('statActive').textContent = registrations.filter(r =>
+        ['Dihubungi', 'Diterima', 'Dalam Pendampingan'].includes(r.status)
+      ).length;
+
+      const filtered = registrations.filter(r => {
+        const matchText =
+          r.full_name.toLowerCase().includes(search) ||
+          r.phone.toLowerCase().includes(search) ||
+          r.code.toLowerCase().includes(search);
+        const matchStatus = !statusFilter || r.status === statusFilter;
+        return matchText && matchStatus;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6">Belum ada data pendaftaran yang sesuai.</td></tr>';
+        return;
+      }
+
+      const statuses = ['Baru', 'Dihubungi', 'Diterima', 'Dalam Pendampingan', 'Selesai', 'Ditolak'];
+
+      tbody.innerHTML = filtered.map(r => `
+        <tr>
+          <td><b>${escapeHtml(r.code)}</b><small>${escapeHtml(r.created_at)}</small></td>
+          <td>${escapeHtml(r.full_name)}<small>${escapeHtml(r.participant_type)} · ${escapeHtml(r.village || '-')}</small></td>
+          <td>${escapeHtml(r.program)}</td>
+          <td>${escapeHtml(r.phone)}<small>${escapeHtml(r.email || '-')}</small></td>
+          <td><span class="status" data-status="${escapeHtml(r.status)}">${escapeHtml(r.status)}</span></td>
+          <td>
+            <div class="status-form">
+              <select id="sel-${r.id}">
+                ${statuses.map(s => `<option value="${s}" ${r.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+              <button type="button" class="mini-btn" onclick="updateStatus(${r.id})">Simpan</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updateStatus(id) {
+      const newStatus = document.getElementById(`sel-${id}`).value;
+      const idx = registrations.findIndex(r => r.id === id);
+      if (idx !== -1) {
+        registrations[idx].status = newStatus;
+        saveToStorage();
+        renderAdminTable();
+      }
+    }
+
+    function exportCSV() {
+      const headers = ['Kode', 'Tanggal', 'Nama', 'Email', 'WhatsApp', 'Desa', 'Kecamatan/Kabupaten', 'Program', 'Jenis Peserta', 'Motivasi', 'Status'];
+      const rows = registrations.map(r => [
+        r.code, r.created_at, r.full_name, r.email, r.phone, r.village, r.district, r.program, r.participant_type, r.motivation, r.status
+      ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `pendaftaran-pt-jls-${new Date().toISOString().slice(0,10)}.csv`;
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[m]);
+    }
+  </script>
+</body>
+</html>
